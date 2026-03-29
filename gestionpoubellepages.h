@@ -3,8 +3,6 @@
 
 #include <QWidget>
 #include <QSqlQueryModel>
-#include <QList>
-#include <QStringList>
 #include "poubelle.h"
 
 QT_BEGIN_NAMESPACE
@@ -38,7 +36,6 @@ private:
     Ui::GestionPoubellePage *ui;
     Poubelle Ptmp;
     int currentEditId = -1;
-    QList<QStringList> historique;
 
     void setupPoubelleTable();
     void setupCharts();

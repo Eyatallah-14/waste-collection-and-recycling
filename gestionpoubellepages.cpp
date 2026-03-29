@@ -105,8 +105,14 @@ GestionPoubellePage::GestionPoubellePage(QWidget *parent)
     setupPoubelleTable();
     setupCharts();
 
+    // Créer la table historique Oracle si elle n'existe pas
+    Poubelle::creerTableHistorique();
+
     connect(ui->btnListPoubelles, &QPushButton::clicked, this, &GestionPoubellePage::showListPage);
-    connect(ui->btnAddPoubelle,   &QPushButton::clicked, this, &GestionPoubellePage::showFormPage);
+    connect(ui->btnAddPoubelle, &QPushButton::clicked, [this](){
+        viderFormulaire();
+        showFormPage();
+    });
     connect(ui->btnStatistics,    &QPushButton::clicked, this, &GestionPoubellePage::showStatsPage);
     connect(ui->btnHistorique,    &QPushButton::clicked, this, &GestionPoubellePage::showHistoriquePage);
     connect(ui->btnConfirmAdd,    &QPushButton::clicked, this, &GestionPoubellePage::ajouterPoubelle);
@@ -418,22 +424,20 @@ void GestionPoubellePage::chargerHistorique()
 {
     if (!ui->historiqueTable) return;
     ui->historiqueTable->setRowCount(0);
-    for (int i=0; i<historique.size(); ++i) {
+    QSqlQueryModel *m = Poubelle::afficherHistorique();
+    for (int i = 0; i < m->rowCount(); ++i) {
         ui->historiqueTable->insertRow(i);
-        for (int j=0; j<4; ++j)
-            ui->historiqueTable->setItem(i,j,new QTableWidgetItem(historique[i].value(j)));
+        for (int j = 0; j < 4; ++j)
+            ui->historiqueTable->setItem(i, j,
+                new QTableWidgetItem(m->data(m->index(i, j)).toString()));
     }
+    delete m;
 }
 
 void GestionPoubellePage::sauvegarderHistorique(const QString &action, int id,
                                                   const QString &type, const QString &zone)
 {
-    historique.prepend({
-        QDateTime::currentDateTime().toString("dd/MM/yyyy HH:mm"),
-        action,
-        QString("Poubelle #%1 (%2)").arg(id).arg(type),
-        zone
-    });
+    Poubelle::ajouterHistorique(action, id, type, zone);
 }
 
 // ============================================================

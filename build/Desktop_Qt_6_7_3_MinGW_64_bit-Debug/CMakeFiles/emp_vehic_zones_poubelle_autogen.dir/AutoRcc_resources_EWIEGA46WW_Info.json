@@ -1,0 +1,38 @@
+{
+	"BUILD_DIR" : "C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/emp_vehic_zones_poubelle_autogen",
+	"CMAKE_BINARY_DIR" : "C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug",
+	"CMAKE_CURRENT_BINARY_DIR" : "C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug",
+	"CMAKE_CURRENT_SOURCE_DIR" : "C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git",
+	"CMAKE_SOURCE_DIR" : "C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/emp_vehic_zones_poubelle_autogen/include",
+	"INPUTS" : 
+	[
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/update_clicked.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/delete.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/employe_icon.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/update.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/delete_hover.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/poubelle_icon.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/login_background.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/logo.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/face_scan_icon.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/zone_icon.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/delete_clicked.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/truck_icon.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/mission_logo.png",
+		"C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/images/update_hover.png"
+	],
+	"LOCK_FILE" : "C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/CMakeFiles/emp_vehic_zones_poubelle_autogen.dir/AutoRcc_resources_EWIEGA46WW_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "--no-zstd", "-name", "resources" ],
+	"OUTPUT_CHECKSUM" : "EWIEGA46WW",
+	"OUTPUT_NAME" : "qrc_resources.cpp",
+	"RCC_EXECUTABLE" : "C:/Qt/6.7.3/mingw_64/bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/CMakeFiles/emp_vehic_zones_poubelle_autogen.dir/AutoRcc_resources_EWIEGA46WW_Used.txt",
+	"SOURCE" : "C:/Users/LENOVO/Downloads/gestion_poubelle_sidebar_corrigee_ fichier connaicte a git/resources.qrc",
+	"USE_BETTER_GRAPH" : false,
+	"VERBOSITY" : 0
+}

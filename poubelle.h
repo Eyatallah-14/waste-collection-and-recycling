@@ -59,6 +59,13 @@ public:
     QSqlQueryModel* afficherPleinement();
     QSqlQueryModel* statistiquesParType();
     QSqlQueryModel* statistiquesParEtat();
+
+    // Historique persistant en base Oracle
+    static bool            creerTableHistorique();
+    static bool            ajouterHistorique(const QString &action, int id,
+                                             const QString &type, const QString &zone);
+    static QSqlQueryModel* afficherHistorique();
+    static int             compterPoubellePleines();
 };
 
 #endif // POUBELLE_H
