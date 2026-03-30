@@ -9,49 +9,19 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QStackedWidget>
-#include <QFrame>
-#include <QDialog>
-#include <QSpinBox>
-#include <QMessageBox>
+#include <QComboBox>
+#include <QDoubleSpinBox>
+#include <QSqlDatabase>
+#include <QSqlQuery>
+#include <QSqlError>
 
-namespace Ui {
-class ZonePages;
-}
-
-// Classe ZoneDialog intégrée
-class ZoneDialog : public QDialog
-{
-    Q_OBJECT
-
-public:
-    explicit ZoneDialog(QWidget *parent = nullptr, int zoneId = -1);
-    ~ZoneDialog();
-
-    QString getNom() const { return nomEdit->text(); }
-    QString getAdresse() const { return adresseEdit->text(); }
-    int getSuperficie() const { return superficieSpinBox->value(); }
-    int getNombrePoubelles() const { return poubellesSpinBox->value(); }
-
-    void setNom(const QString &nom) { nomEdit->setText(nom); }
-    void setAdresse(const QString &adresse) { adresseEdit->setText(adresse); }
-    void setSuperficie(int superficie) { superficieSpinBox->setValue(superficie); }
-    void setNombrePoubelles(int nombre) { poubellesSpinBox->setValue(nombre); }
-
-private slots:
-    void onSaveClicked();
-    void onCancelClicked();
-
-private:
-    void setupUI();
-    void applyStyles();
-
-    int m_zoneId;
-    QLineEdit *nomEdit;
-    QLineEdit *adresseEdit;
-    QSpinBox *superficieSpinBox;
-    QSpinBox *poubellesSpinBox;
-    QPushButton *saveButton;
-    QPushButton *cancelButton;
+// ── Miroir exact de la table EYA.ZONE ────────────────────────────────────────
+struct Zone {
+    int     id_zone;       // ID_ZONE    NUMBER        PK NOT NULL
+    QString nom;           // NOM        VARCHAR2(100)    NOT NULL
+    QString adresse;       // ADRESSE    VARCHAR2(255)    NOT NULL
+    double  superficie;    // SUPERFICIE NUMBER(10,2)     NOT NULL
+    QString typeZone;      // TYPEZONE   VARCHAR2(100)    NOT NULL
 };
 
 class ZonePages : public QWidget
@@ -63,38 +33,86 @@ public:
     ~ZonePages();
 
 private slots:
-    // Slots pour les actions de zone
-    void onAddZoneClicked();
-    void onExportPDFClicked();
-    void onExportExcelClicked();
-    void onSearchTextChanged(const QString &text);
-    void onEditZoneClicked(int row);
-    void onDeleteZoneClicked(int row);
-    void onViewZoneDetails(int row);
-    void onOpenMapsClicked(int row);
+    // Navigation
+    void showListPage();
+    void showFormPage();
+    void showStatsPage();
+    void showMapPage();
+
+    // CRUD Oracle
+    void ajouterZone();
+    void modifierZone();
+    void supprimerZone();
+
+    // Métiers avancés
+    void rechercherZone();          // Recherche Oracle LIKE multi-champs
+    void filtrerParType();          // Filtre combo → SELECT WHERE TYPEZONE=
+    void trierColonne(int col);     // Tri ASC/DESC sur n'importe quelle colonne
+    void trierParNom();             // Tri rapide par NOM
+    void trierParType();            // Tri rapide par TYPEZONE
+    void exporterPDF();             // PDF mis en page avec tableau complet
+    void exporterCSV();             // CSV avec toutes les colonnes
 
 private:
-    // Widgets
+    // ── Navigation ──────────────────────────────────────────────────────────
+    QPushButton  *btnListZones;
+    QPushButton  *btnAddZone;
+    QPushButton  *btnStatistics;
+    QPushButton  *btnMap;
+
+    // ── Pages ───────────────────────────────────────────────────────────────
+    QStackedWidget *pagesStack;
+    QWidget        *pageList;
+    QWidget        *pageForm;
+    QWidget        *pageStats;
+    QWidget        *pageMap;
+
+    // ── Liste ───────────────────────────────────────────────────────────────
+    QLineEdit    *searchBox;
+    QPushButton  *btnSearch;
+    QComboBox    *sortCombo;         // filtre par type
+    QPushButton  *btnTriNom;
+    QPushButton  *btnTriType;
+    QPushButton  *btnExportPdf;
+    QPushButton  *btnExportCsv;
     QTableWidget *zoneTable;
-    QLineEdit *searchBox;
-    QPushButton *addZoneBtn;
-    QPushButton *exportPDFBtn;
-    QPushButton *exportExcelBtn;
-    QLabel *totalZonesLabel;
-    QLabel *totalSurfaceLabel;
-    QLabel *totalPoubelleslabel;
+    QLabel       *lblResultCount;   // "X zone(s) trouvée(s)"
 
-    // Fonctions d'initialisation
-    void setupUI();
-    void setupTable();
-    void loadZoneData();
-    void applyStyles();
-    void updateStatistics();
+    // ── Formulaire ──────────────────────────────────────────────────────────
+    QLabel         *formTitle;
+    QLineEdit      *inputNom;
+    QLineEdit      *inputAdresse;
+    QDoubleSpinBox *inputSuperficie;
+    QComboBox      *inputTypeZone;
+    QPushButton    *btnConfirmAdd;
+    QPushButton    *btnConfirmUpdate;
 
-    // Fonctions utilitaires
-    void showZoneDialog(int zoneId = -1);
-    void addNewZone(const QString &nom, const QString &adresse, int superficie, int poubelles);
-    void updateZone(int zoneId, const QString &nom, const QString &adresse, int superficie, int poubelles);
+    // ── Stats ───────────────────────────────────────────────────────────────
+    QWidget *statsLeftContainer;
+    QWidget *statsRightContainer;
+
+    // ── Map ─────────────────────────────────────────────────────────────────
+    QLabel *mapPlaceholder;
+
+    // ── État interne ────────────────────────────────────────────────────────
+    int  currentEditId;
+    int  sortColumn;        // colonne de tri courante
+    bool sortAscending;     // direction du tri courante
+
+    // ── Méthodes privées ────────────────────────────────────────────────────
+    void setupZoneTable();
+    void setupCharts();
+    void chargerTable(const QList<Zone> &liste);
+    void rafraichirTable();
+    void ajouterLigneTable(const Zone &z, int row);
+    void viderFormulaire();
+    void remplirFormulaire(const Zone &z);
+    bool validerFormulaire();
+    int  prochainIdZone();
+
+    // Helpers PDF
+    void dessinerEntetePDF(QPainter &p, int &y, double scaleX, double scaleY);
+    void dessinerLignePDF(QPainter &p, int &y, const Zone &z, double scaleX, double scaleY, bool grise);
 };
 
 #endif // ZONEPAGES_H

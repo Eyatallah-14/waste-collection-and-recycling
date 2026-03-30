@@ -454,70 +454,161 @@ QPushButton:pressed {
      </property>
     </widget>
     
-    <widget class="QPushButton" name="btnSearch">
+       
+   <!-- Barre de recherche -->
+   <widget class="QLabel" name="lblSearch">
+    <property name="geometry">
+     <rect>
+      <x>500</x>
+      <y>10</y>
+      <width>90</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">color: #8e944e; font-size: 11pt; font-weight: bold;</string>
+    </property>
+    <property name="text">
+     <string>Recherche:</string>
+    </property>
+   </widget>
+   
+   <widget class="QLineEdit" name="lineEditSearch">
+    <property name="geometry">
+     <rect>
+      <x>500</x>
+      <y>35</y>
+      <width>250</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLineEdit {
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 5px 10px;
+    background-color: white;
+    font-size: 10pt;
+}
+QLineEdit:focus {
+    border: 2px solid #8e944e;
+}</string>
+    </property>
+    <property name="placeholderText">
+     <string>Type, état, carburant, ID...</string>
+    </property>
+    <property name="clearButtonEnabled">
+     <bool>true</bool>
+    </property>
+   </widget>
+   
+   <widget class="QPushButton" name="btnApplySearch">
+    <property name="geometry">
+     <rect>
+      <x>760</x>
+      <y>35</y>
+      <width>50</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #8e944e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 10pt;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #6d7339;
+}
+QPushButton:pressed {
+    background-color: #5a5f2d;
+}</string>
+    </property>
+    <property name="text">
+     <string>🔍</string>
+    </property>
+   </widget>
+   
+   <!-- Barre de tri -->
+   <widget class="QLabel" name="lblSort">
+    <property name="geometry">
+     <rect>
+      <x>830</x>
+      <y>10</y>
+      <width>90</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">color: #8e944e; font-size: 11pt; font-weight: bold;</string>
+    </property>
+    <property name="text">
+     <string>Trier par:</string>
+    </property>
+   </widget>
+   
+   <widget class="QComboBox" name="comboSortCriteria">
+    <property name="geometry">
+     <rect>
+      <x>830</x>
+      <y>35</y>
+      <width>180</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QComboBox {
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 5px 10px;
+    background-color: white;
+    font-size: 10pt;
+}
+QComboBox:focus {
+    border: 2px solid #8e944e;
+}
+QComboBox::drop-down {
+    border: none;
+}</string>
+    </property>
+   </widget>
+   
+   <widget class="QPushButton" name="btnApplySort">
+    <property name="geometry">
+     <rect>
+      <x>1020</x>
+      <y>35</y>
+      <width>50</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #8e944e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 10pt;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #6d7339;
+}
+QPushButton:pressed {
+    background-color: #5a5f2d;
+}</string>
+    </property>
+    <property name="text">
+     <string>↕️</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnStats">
      <property name="geometry">
       <rect>
        <x>270</x>
-       <y>30</y>
-       <width>160</width>
-       <height>55</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton {
-    background-color: #8e944e;
-    border: 2px solid black;
-    border-radius: 12px;
-    color: white;
-    font-size: 13pt;
-    font-weight: bold;
-}
-QPushButton:hover {
-    background-color: #6d7339;
-}
-QPushButton:pressed {
-    background-color: #5a5f2d;
-}</string>
-     </property>
-     <property name="text">
-      <string>Recherche</string>
-     </property>
-    </widget>
-    
-    <widget class="QPushButton" name="btnSort">
-     <property name="geometry">
-      <rect>
-       <x>450</x>
-       <y>30</y>
-       <width>160</width>
-       <height>55</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton {
-    background-color: #8e944e;
-    border: 2px solid black;
-    border-radius: 12px;
-    color: white;
-    font-size: 13pt;
-    font-weight: bold;
-}
-QPushButton:hover {
-    background-color: #6d7339;
-}
-QPushButton:pressed {
-    background-color: #5a5f2d;
-}</string>
-     </property>
-     <property name="text">
-      <string>Tri</string>
-     </property>
-    </widget>
-    
-    <widget class="QPushButton" name="btnStats">
-     <property name="geometry">
-      <rect>
-       <x>630</x>
        <y>30</y>
        <width>160</width>
        <height>55</height>
@@ -602,343 +693,6 @@ QPushButton:pressed {
    
    <!-- ========================================== -->
    <!-- PAGE RECHERCHE -->
-   <!-- ========================================== -->
-   <widget class="QWidget" name="pageSearch">
-    <property name="geometry">
-     <rect>
-      <x>230</x>
-      <y>0</y>
-      <width>1170</width>
-      <height>850</height>
-     </rect>
-    </property>
-    <property name="visible">
-     <bool>false</bool>
-    </property>
-    
-    <!-- Background -->
-    <widget class="QLabel" name="bgSearch">
-     <property name="geometry">
-      <rect>
-       <x>40</x>
-       <y>110</y>
-       <width>1090</width>
-       <height>550</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">background-color: #8e944e; border-radius: 10px;</string>
-     </property>
-    </widget>
-    
-    <!-- Search Table Widget -->
-    <widget class="QTableWidget" name="tableSearchWidget">
-     <property name="geometry">
-      <rect>
-       <x>50</x>
-       <y>180</y>
-       <width>1070</width>
-       <height>470</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QTableWidget {
-    background-color: white;
-    border: 3px solid #8e944e;
-    border-radius: 8px;
-    gridline-color: #8e944e;
-    color: #8e944e;
-    font-size: 11pt;
-}
-QHeaderView::section {
-    background-color: white;
-    color: #8e944e;
-    font-size: 11pt;
-    font-weight: bold;
-    border: none;
-    border-bottom: 2px solid #8e944e;
-    border-right: 1px solid #8e944e;
-    padding: 10px;
-}</string>
-     </property>
-    </widget>
-    
-    <!-- Search Bar -->
-    <widget class="QLineEdit" name="lineEditSearch">
-     <property name="geometry">
-      <rect>
-       <x>50</x>
-       <y>30</y>
-       <width>700</width>
-       <height>50</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QLineEdit {
-    background-color: white;
-    border: 3px solid #8e944e;
-    border-radius: 12px;
-    padding: 10px;
-    font-size: 13pt;
-    color: #333;
-}
-QLineEdit:focus {
-    border: 3px solid #6d7339;
-}</string>
-     </property>
-     <property name="placeholderText">
-      <string>🔍 Rechercher par type, état ou carburant...</string>
-     </property>
-    </widget>
-    
-    <widget class="QPushButton" name="btnApplySearch">
-     <property name="geometry">
-      <rect>
-       <x>770</x>
-       <y>30</y>
-       <width>180</width>
-       <height>50</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton {
-    background-color: #8e944e;
-    border: 2px solid black;
-    border-radius: 12px;
-    color: white;
-    font-size: 13pt;
-    font-weight: bold;
-}
-QPushButton:hover {
-    background-color: #6d7339;
-}
-QPushButton:pressed {
-    background-color: #5a5f2d;
-}</string>
-     </property>
-     <property name="text">
-      <string>Rechercher</string>
-     </property>
-    </widget>
-    
-    <widget class="QPushButton" name="btnBackFromSearch">
-     <property name="geometry">
-      <rect>
-       <x>970</x>
-       <y>30</y>
-       <width>150</width>
-       <height>50</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton {
-    background-color: #666;
-    border: 2px solid black;
-    border-radius: 12px;
-    color: white;
-    font-size: 13pt;
-    font-weight: bold;
-}
-QPushButton:hover {
-    background-color: #444;
-}
-QPushButton:pressed {
-    background-color: #333;
-}</string>
-     </property>
-     <property name="text">
-      <string>← Retour</string>
-     </property>
-    </widget>
-    
-    <!-- Title -->
-    <widget class="QLabel" name="lblSearchPageTitle">
-     <property name="geometry">
-      <rect>
-       <x>50</x>
-       <y>120</y>
-       <width>400</width>
-       <height>40</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">color: white; font-size: 16pt; font-weight: bold; background-color: transparent;</string>
-     </property>
-     <property name="text">
-      <string>Résultats de la recherche:</string>
-     </property>
-    </widget>
-   </widget>
-   
-   <!-- ========================================== -->
-   <!-- PAGE TRI -->
-   <!-- ========================================== -->
-   <widget class="QWidget" name="pageSort">
-    <property name="geometry">
-     <rect>
-      <x>230</x>
-      <y>0</y>
-      <width>1170</width>
-      <height>850</height>
-     </rect>
-    </property>
-    <property name="visible">
-     <bool>false</bool>
-    </property>
-    
-    <!-- Background -->
-    <widget class="QLabel" name="bgSort">
-     <property name="geometry">
-      <rect>
-       <x>40</x>
-       <y>110</y>
-       <width>1090</width>
-       <height>550</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">background-color: #8e944e; border-radius: 10px;</string>
-     </property>
-    </widget>
-    
-    <!-- Sort Table Widget -->
-    <widget class="QTableWidget" name="tableSortWidget">
-     <property name="geometry">
-      <rect>
-       <x>50</x>
-       <y>180</y>
-       <width>1070</width>
-       <height>470</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QTableWidget {
-    background-color: white;
-    border: 3px solid #8e944e;
-    border-radius: 8px;
-    gridline-color: #8e944e;
-    color: #8e944e;
-    font-size: 11pt;
-}
-QHeaderView::section {
-    background-color: white;
-    color: #8e944e;
-    font-size: 11pt;
-    font-weight: bold;
-    border: none;
-    border-bottom: 2px solid #8e944e;
-    border-right: 1px solid #8e944e;
-    padding: 10px;
-}</string>
-     </property>
-    </widget>
-    
-    <!-- Sort Options -->
-    <widget class="QComboBox" name="comboSortCriteria">
-     <property name="geometry">
-      <rect>
-       <x>50</x>
-       <y>30</y>
-       <width>700</width>
-       <height>50</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QComboBox {
-    background-color: white;
-    border: 3px solid #8e944e;
-    border-radius: 12px;
-    padding: 10px;
-    font-size: 13pt;
-    color: #333;
-}
-QComboBox:hover {
-    border: 3px solid #6d7339;
-}</string>
-     </property>
-    </widget>
-    
-    <widget class="QPushButton" name="btnApplySort">
-     <property name="geometry">
-      <rect>
-       <x>770</x>
-       <y>30</y>
-       <width>180</width>
-       <height>50</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton {
-    background-color: #8e944e;
-    border: 2px solid black;
-    border-radius: 12px;
-    color: white;
-    font-size: 13pt;
-    font-weight: bold;
-}
-QPushButton:hover {
-    background-color: #6d7339;
-}
-QPushButton:pressed {
-    background-color: #5a5f2d;
-}</string>
-     </property>
-     <property name="text">
-      <string>Appliquer</string>
-     </property>
-    </widget>
-    
-    <widget class="QPushButton" name="btnBackFromSort">
-     <property name="geometry">
-      <rect>
-       <x>970</x>
-       <y>30</y>
-       <width>150</width>
-       <height>50</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton {
-    background-color: #666;
-    border: 2px solid black;
-    border-radius: 12px;
-    color: white;
-    font-size: 13pt;
-    font-weight: bold;
-}
-QPushButton:hover {
-    background-color: #444;
-}
-QPushButton:pressed {
-    background-color: #333;
-}</string>
-     </property>
-     <property name="text">
-      <string>← Retour</string>
-     </property>
-    </widget>
-    
-    <!-- Title -->
-    <widget class="QLabel" name="lblSortPageTitle">
-     <property name="geometry">
-      <rect>
-       <x>50</x>
-       <y>120</y>
-       <width>400</width>
-       <height>40</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">color: white; font-size: 16pt; font-weight: bold; background-color: transparent;</string>
-     </property>
-     <property name="text">
-      <string>Véhicules triés:</string>
-     </property>
-    </widget>
-   </widget>
-   
-   <!-- ========================================== -->
-   <!-- PAGE AJOUTER VÉHICULE - FORMULAIRE -->
    <!-- ========================================== -->
    <widget class="QWidget" name="pageAddVehicule">
     <property name="geometry">
@@ -1697,15 +1451,15 @@ QPushButton:pressed {
   <string>Rechercher</string>
  </property>
  <property name="styleSheet">
-  <string notr="true">QPushButton { color: #000000; background-color: #8e944e; border-radius: 8px; } QPushButton:hover { background-color: #6d7339; }</string>
+  <string notr="true">QPushButton { color: #000000; background-color: #8e944e;  border-radius: 8px; } QPushButton:hover { background-color: #6d7339; }</string>
  </property>
 </widget>
-
+<!-- Checkbox Sort by name -->
 <widget class="QCheckBox" name="checkSortByZone">
  <property name="geometry">
   <rect>
    <x>50</x>
-   <y>130</y>
+   <y>130</y>   <!-- adjust y so it doesn't overlap search -->
    <width>200</width>
    <height>30</height>
   </rect>
@@ -1718,6 +1472,7 @@ QPushButton:pressed {
  </property>
 </widget>
 
+<!-- Combo for filter/group by status -->
 <widget class="QComboBox" name="comboGroupStatus">
  <property name="geometry">
   <rect>
@@ -1728,10 +1483,11 @@ QPushButton:pressed {
   </rect>
  </property>
  <property name="styleSheet">
-  <string notr="true">font-size: 12pt; color: #000000; border: 2px solid #8e944e; border-radius: 8px;</string>
+  <string notr="true">font-size: 12pt; ; color: #000000;border: 2px solid #8e944e; border-radius: 8px;</string>
  </property>
 </widget>
 
+<!-- Apply button -->
 <widget class="QPushButton" name="btnApplySortGroup">
  <property name="geometry">
   <rect>
@@ -1748,48 +1504,137 @@ QPushButton:pressed {
   <string notr="true">QPushButton { background-color: #8e944e; color: #000000; border-radius: 8px; font-size: 13pt; } QPushButton:hover { background-color: #6d7339; }</string>
  </property>
 </widget>
-
-<widget class="QPushButton" name="btnMissionStats">
+   <!-- Stats Container  -->
+<widget class="QWidget" name="statsContainer">
  <property name="geometry">
   <rect>
-   <x>280</x>
-   <y>165</y>
-   <width>220</width>
-   <height>55</height>
+   <x>70</x>
+   <y>560</y>    
+   <width>840</width>
+   <height>250</height>
   </rect>
  </property>
  <property name="styleSheet">
-  <string notr="true">QPushButton {
-    background-color: #8e944e;
-    border: 2px solid black;
+  <string notr="true">
+   background: rgba(30, 79, 44, 0.82);
+   border-radius: 16px;
+   border: 1px solid rgba(100, 180, 255, 0.4);
+   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  </string>
+ </property>
+
+ <!-- Title -->
+ <widget class="QLabel" name="lblStatsTitle">
+  <property name="geometry">
+   <rect>
+    <x>30</x>
+    <y>15</y>
+    <width>450</width>
+    <height>35</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">color: #c0e0ff; font-size: 18pt; font-weight: bold; background: transparent;</string>
+  </property>
+  <property name="text">
+   <string>Mission Statistics</string>
+  </property>
+ </widget>
+
+ <!-- Stat cards  -->
+ <widget class="QLabel" name="lblTotalMissions">
+  <property name="geometry">
+   <rect>
+    <x>35</x>    
+    <y>65</y>
+    <width>290</width>
+    <height>42</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    color: #ffffff; 
+    font-size: 14pt; 
+    font-weight: bold; 
+    background: rgba(60, 60, 100, 0.6);
+    border-radius: 10px;
+    padding: 0 14px;
+    border: none;
+   </string>
+  </property>
+  <property name="text">
+   <string>Total Missions: 12</string>   <!-- ← changed to non-zero for testing -->
+  </property>
+  <property name="alignment">
+   <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+  </property>
+ </widget>
+
+ <widget class="QLabel" name="lblTodayMissions">
+  <property name="geometry">
+   <rect>
+    <x>35</x>
+    <y>115</y>
+    <width>290</width>
+    <height>42</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    color: #b0ffd0; 
+    font-size: 14pt; 
+    font-weight: bold; 
+    background: rgba(50, 100, 80, 0.6);
+    border-radius: 10px;
+    padding: 0 14px;
+    border: none;
+   </string>
+  </property>
+  <property name="text">
+   <string>Missions Today: 5</string>   <!-- ← changed to non-zero for testing -->
+  </property>
+  <property name="alignment">
+   <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+  </property>
+ </widget>
+
+ <!-- Chart area - clean placeholder, no stray 0s -->
+ <widget class="QLabel" name="lblMissionsChart">
+  <property name="geometry">
+   <rect>
+    <x>350</x>      <!-- enough space after stats -->
+    <y>60</y>
+    <width>460</width>
+    <height>160</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    background: rgba(35, 35, 70, 0.75);
     border-radius: 12px;
-    color: white;
-    font-size: 13pt;
-    font-weight: bold;
-}
-QPushButton:hover {
-    background-color: #6d7339;
-}
-QPushButton:pressed {
-    background-color: #5a5f2d;
-}</string>
- </property>
- <property name="text">
-  <string>📊 Statistiques</string>
- </property>
-</widget>
+    border: 1px solid rgba(110, 180, 255, 0.35);
+   </string>
+  </property>
+  <property name="text">
+   <string>Statistics Chart\n(Empty – add QChartView here)\nExample: Total vs Today vs Planned</string>
+  </property>
+  <property name="alignment">
+   <set>Qt::AlignCenter</set>
+  </property>
+ </widget>
 
-<widget class="QTableWidget" name="tableMissions">
- <property name="geometry">
-  <rect>
-   <x>50</x>
-   <y>240</y>
-   <width>1070</width>
-   <height>280</height>
-  </rect>
- </property>
- <property name="styleSheet">
-  <string notr="true">QTableWidget {
+</widget>
+    <widget class="QTableWidget" name="tableMissions">
+     <property name="geometry">
+      <rect>
+       <x>50</x>
+       <y>240</y>
+       <width>1070</width>
+       <height>280</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QTableWidget {
     background-color: white;
     border: 3px solid #8e944e;
     border-radius: 8px;
@@ -1807,125 +1652,26 @@ QHeaderView::section {
     border-right: 1px solid #8e944e;
     padding: 10px;
 }</string>
- </property>
- <property name="showGrid">
-  <bool>true</bool>
- </property>
- <property name="horizontalScrollBarPolicy">
-  <enum>Qt::ScrollBarAlwaysOff</enum>
- </property>
- <property name="editTriggers">
-  <set>QAbstractItemView::NoEditTriggers</set>
- </property>
- <property name="focusPolicy">
-  <enum>Qt::NoFocus</enum>
- </property>
- <property name="selectionMode">
-  <enum>QAbstractItemView::NoSelection</enum>
- </property>
-</widget>
+     </property>
+     <property name="showGrid">
+      <bool>true</bool>
+     </property>
+     <property name="horizontalScrollBarPolicy">
+      <enum>Qt::ScrollBarAlwaysOff</enum>
+     </property>
+     <property name="editTriggers">
+      <set>QAbstractItemView::NoEditTriggers</set>
+     </property>
+     <property name="focusPolicy">
+      <enum>Qt::NoFocus</enum>
+     </property>
+     <property name="selectionMode">
+      <enum>QAbstractItemView::NoSelection</enum>
+     </property>
+    </widget>
+   </widget>
 
-</widget>
-<!-- ========================================== -->
-<!-- END OF pageMissions                        -->
-<!-- ========================================== -->
-
-<!-- ========================================== -->
-<!-- PAGE MISSION STATISTICS                    -->
-<!-- ========================================== -->
-<widget class="QWidget" name="pageMissionStats">
- <property name="geometry">
-  <rect>
-   <x>230</x>
-   <y>0</y>
-   <width>1170</width>
-   <height>850</height>
-  </rect>
- </property>
- <property name="visible">
-  <bool>false</bool>
- </property>
-
- <widget class="QLabel" name="lblMissionStatsTitle">
-  <property name="geometry">
-   <rect>
-    <x>100</x>
-    <y>20</y>
-    <width>700</width>
-    <height>60</height>
-   </rect>
-  </property>
-  <property name="styleSheet">
-   <string notr="true">font-size: 26pt; font-weight: bold; color: #8e944e; background: transparent;</string>
-  </property>
-  <property name="text">
-   <string>📊 Statistiques des Missions</string>
-  </property>
- </widget>
-
- <widget class="QPushButton" name="btnBackFromMissionStats">
-  <property name="geometry">
-   <rect>
-    <x>950</x>
-    <y>30</y>
-    <width>170</width>
-    <height>50</height>
-   </rect>
-  </property>
-  <property name="styleSheet">
-   <string notr="true">QPushButton {
-    background-color: #666;
-    border: 2px solid black;
-    border-radius: 12px;
-    color: white;
-    font-size: 13pt;
-    font-weight: bold;
-}
-QPushButton:hover {
-    background-color: #444;
-}
-QPushButton:pressed {
-    background-color: #333;
-}</string>
-  </property>
-  <property name="text">
-   <string>← Retour</string>
-  </property>
- </widget>
-
- <widget class="QWidget" name="missionStatsLeftContainer">
-  <property name="geometry">
-   <rect>
-    <x>40</x>
-    <y>100</y>
-    <width>530</width>
-    <height>700</height>
-   </rect>
-  </property>
-  <property name="styleSheet">
-   <string notr="true">background-color: white; border: 2px solid #E0E0E0; border-radius: 15px;</string>
-  </property>
- </widget>
-
- <widget class="QWidget" name="missionStatsRightContainer">
-  <property name="geometry">
-   <rect>
-    <x>600</x>
-    <y>100</y>
-    <width>530</width>
-    <height>700</height>
-   </rect>
-  </property>
-  <property name="styleSheet">
-   <string notr="true">background-color: white; border: 2px solid #E0E0E0; border-radius: 15px;</string>
-  </property>
- </widget>
-
-</widget>
-<!-- ========================================== -->
-<!-- END OF pageMissionStats                    -->
-<!-- ========================================== -->
-<!-- IMPROVED PAGE ADD / EDIT MISSION -->
+   <!-- IMPROVED PAGE ADD / EDIT MISSION -->
 <widget class="QWidget" name="pageAddMission">
  <property name="geometry">
   <rect>
@@ -1959,13 +1705,13 @@ QPushButton:pressed {
   <property name="geometry">
    <rect>
     <x>200</x>
-    <y>50</y>
+    <y>80</y>
     <width>770</width>
-    <height>740</height>
+    <height>680</height>
    </rect>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: white; border-radius: 16px; border: 1px solid #d0d0d0;</string>
+   <string notr="true">background-color: white; border-radius: 16px; border: 1px solid #d0d0d0; box-shadow: 0px 8px 24px rgba(0,0,0,0.1);</string>
   </property>
 
   <!-- Title -->
@@ -1973,13 +1719,13 @@ QPushButton:pressed {
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>20</y>
-     <width>640</width>
+     <y>30</y>
+     <width>710</width>
      <height>50</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font-size: 22pt; font-weight: bold; color: #8e944e; background: transparent;</string>
+    <string notr="true">font-size: 24pt; font-weight: bold; color: #8e944e; background: transparent;</string>
    </property>
    <property name="text">
     <string>Ajouter une Mission</string>
@@ -1993,14 +1739,14 @@ QPushButton:pressed {
   <widget class="QPushButton" name="btnCloseForm">
    <property name="geometry">
     <rect>
-     <x>710</x>
-     <y>20</y>
-     <width>40</width>
-     <height>40</height>
+     <x>700</x>
+     <y>30</y>
+     <width>50</width>
+     <height>50</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">QPushButton { background: transparent; color: #8e944e; font-size: 22pt; border: none; } QPushButton:hover { color: #6d7339; }</string>
+    <string notr="true">QPushButton { background: transparent; color: #8e944e; font-size: 24pt; border: none; } QPushButton:hover { color: #6d7339; }</string>
    </property>
    <property name="text">
     <string>×</string>
@@ -2010,18 +1756,18 @@ QPushButton:pressed {
    </property>
   </widget>
 
-  <!-- Date label -->
+  <!-- Date -->
   <widget class="QLabel" name="lblDate">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>80</y>
-     <width>200</width>
-     <height>30</height>
+     <x>60</x>
+     <y>100</y>
+     <width>180</width>
+     <height>35</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">color: #8e944e; font-size: 12pt; font-weight: bold; background: transparent;</string>
+    <string notr="true">color: #555; font-size: 14pt; font-weight: bold;</string>
    </property>
    <property name="text">
     <string>Date de la mission :</string>
@@ -2030,113 +1776,139 @@ QPushButton:pressed {
 
   <!-- Calendar -->
   <widget class="QCalendarWidget" name="calendarMission">
-   <property name="geometry">
-    <rect>
-     <x>40</x>
-     <y>115</y>
-     <width>680</width>
-     <height>200</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">
-     QCalendarWidget { background-color: #fff; color: #000; font-size: 11pt; border: 2px solid #e0e0e0; border-radius: 8px; }
-     QCalendarWidget QAbstractItemView { background-color: #fff; color: #000; selection-background-color: #8e944e; selection-color: white; }
-     QCalendarWidget QWidget#qt_calendar_navigationbar { background-color: #8e944e; }
-     QCalendarWidget QToolButton { color: white; font-weight: bold; }
-    </string>
-   </property>
-   <property name="gridVisible">
-    <bool>true</bool>
-   </property>
-   <property name="horizontalHeaderFormat">
-    <enum>QCalendarWidget::ShortDayNames</enum>
-   </property>
-   <property name="verticalHeaderFormat">
-    <enum>QCalendarWidget::NoVerticalHeader</enum>
-   </property>
-   <property name="minimumDate">
-    <date>
-     <year>2020</year>
-     <month>1</month>
-     <day>1</day>
-    </date>
-   </property>
-   <property name="maximumDate">
-    <date>
-     <year>2030</year>
-     <month>12</month>
-     <day>31</day>
-    </date>
-   </property>
-  </widget>
+ <property name="geometry">
+  <rect>
+   <x>60</x>
+   <y>150</y>
+   <width>600</width>
+   <height>210</height> <!-- big enough for 6 rows + padding -->
+  </rect>
+ </property>
+ <property name="styleSheet">
+  <string notr="true">
+   QCalendarWidget {
+    background-color: #ffffff;
+    color: #000000 !important;
+    font-size: 14pt;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+   }
+   QCalendarWidget QAbstractItemView {
+    background-color: #ffffff;
+    color: #000000 !important;
+    selection-background-color: #fcfcfc;
+    selection-color: white;
+    alternate-background-color: #f8f8f8;
+   }
+   QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #ffffff;
+    color: white !important;
+   }
+   QCalendarWidget QToolButton {
+    color: black !important;
+   }
+   QCalendarWidget QMenu {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+   }
+   QCalendarWidget QMenu::item {
+    color: #000000 !important;
+   }
+   QCalendarWidget QMenu::item:selected {
+    background-color: #ffffff !important;
+    color: black !important;
+   }
+  </string>
+ </property>
+ <property name="gridVisible">
+  <bool>true</bool>
+ </property>
+ <property name="horizontalHeaderFormat">
+  <enum>QCalendarWidget::ShortDayNames</enum>
+ </property>
+ <property name="verticalHeaderFormat">
+  <enum>QCalendarWidget::NoVerticalHeader</enum>
+ </property>
+ <property name="minimumDate">
+  <date>
+   <year>2020</year>
+   <month>1</month>
+   <day>1</day>
+  </date>
+ </property>
+ <property name="maximumDate">
+  <date>
+   <year>2030</year>
+   <month>12</month>
+   <day>31</day>
+  </date>
+ </property>
+</widget>
 
-  <!-- Heure Début label -->
+  <!-- Heure Début -->
   <widget class="QLabel" name="lblHeureDebut">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>330</y>
-     <width>150</width>
-     <height>30</height>
+     <x>10</x>
+     <y>520</y>
+     <width>180</width>
+     <height>35</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">color: #8e944e; font-size: 12pt; font-weight: bold; background: transparent;</string>
+    <string notr="true">color: #555; font-size: 14pt; font-weight: bold;</string>
    </property>
    <property name="text">
-    <string>Heure début :</string>
+    <string>Heure de début :</string>
    </property>
   </widget>
 
-  <!-- Heure Début -->
   <widget class="QTimeEdit" name="timeEditDebut">
    <property name="geometry">
     <rect>
-     <x>200</x>
-     <y>325</y>
-     <width>150</width>
-     <height>38</height>
+     <x>170</x>
+     <y>520</y>
+     <width>180</width>
+     <height>40</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">background: white; border: 2px solid #8e944e; border-radius: 8px; padding: 4px; font-size: 12pt; color: #333;</string>
+    <string notr="true">background: white; border: 1px solid #d0d0d0; border-radius: 8px; padding: 6px; font-size: 14pt; color: #333;</string>
    </property>
    <property name="displayFormat">
     <string>HH:mm</string>
    </property>
   </widget>
 
-  <!-- Heure Fin label -->
+  <!-- Heure Fin -->
   <widget class="QLabel" name="lblHeureFin">
    <property name="geometry">
     <rect>
-     <x>380</x>
-     <y>330</y>
-     <width>130</width>
-     <height>30</height>
+     <x>390</x>
+     <y>520</y>
+     <width>180</width>
+     <height>35</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">color: #8e944e; font-size: 12pt; font-weight: bold; background: transparent;</string>
+    <string notr="true">color: #555; font-size: 14pt; font-weight: bold;</string>
    </property>
    <property name="text">
-    <string>Heure fin :</string>
+    <string>Heure de fin :</string>
    </property>
   </widget>
 
-  <!-- Heure Fin -->
   <widget class="QTimeEdit" name="timeEditFin">
    <property name="geometry">
     <rect>
-     <x>520</x>
-     <y>325</y>
-     <width>150</width>
-     <height>38</height>
+     <x>550</x>
+     <y>520</y>
+     <width>180</width>
+     <height>40</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">background: #f0f0f0; border: 2px solid #ccc; border-radius: 8px; padding: 4px; font-size: 12pt; color: #666;</string>
+    <string notr="true">background: #f0f0f0; border: 1px solid #ccc; border-radius: 8px; padding: 6px; font-size: 14pt; color: #666;</string>
    </property>
    <property name="displayFormat">
     <string>HH:mm</string>
@@ -2146,189 +1918,184 @@ QPushButton:pressed {
    </property>
   </widget>
 
-  <!-- Estimer button -->
+  <!-- Estimation Button -->
   <widget class="QPushButton" name="btnEstimerFin">
    <property name="geometry">
     <rect>
-     <x>520</x>
-     <y>370</y>
-     <width>160</width>
-     <height>36</height>
+     <x>850</x>
+     <y>10</y>
+     <width>100000</width>
+     <height>40</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">QPushButton { background: #8e944e; color: white; border-radius: 8px; font-size: 11pt; font-weight: bold; } QPushButton:hover { background: #6d7339; }</string>
+    <string notr="true">QPushButton { background: #8e944e; color: white; border-radius: 8px; font-size: 12pt; } QPushButton:hover { background: #6d7339; }</string>
    </property>
    <property name="text">
-    <string>⏱ Estimer</string>
+    <string>Estimer</string>
    </property>
   </widget>
 
-  <!-- Description label -->
-  <widget class="QLabel" name="lblDesc">
+  <!-- Zone -->
+       <widget class="QLabel" name="lblZone">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>370</y>
+        <width>150</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: #8e944e; font-size: 12pt; font-weight: bold; background-color: transparent;</string>
+      </property>
+      <property name="text">
+       <string>Zone :</string>
+      </property>
+     </widget>
+
+     <widget class="QLineEdit" name="lineEditZone">
+      <property name="geometry">
+       <rect>
+        <x>280</x>
+        <y>370</y>
+        <width>350</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: white; border: 2px solid #8e944e; border-radius: 8px; padding: 5px; font-size: 11pt; color: #333;</string>
+      </property>
+      <property name="placeholderText">
+       <string>e.g., Rue France</string>
+      </property>
+     </widget>
+
+     <widget class="QLabel" name="lblListeEmployes">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>420</y>
+        <width>150</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: #8e944e; font-size: 12pt; font-weight: bold; background-color: transparent;</string>
+      </property>
+      <property name="text">
+       <string>Liste Employés:</string>
+      </property>
+     </widget>
+
+     <widget class="QLineEdit" name="lineEditEmployes">
+      <property name="geometry">
+       <rect>
+        <x>280</x>
+        <y>420</y>
+        <width>350</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: white; border: 2px solid #8e944e; border-radius: 8px; padding: 5px; font-size: 11pt; color: #333;</string>
+      </property>
+      <property name="placeholderText">
+       <string>e.g., 1,4,6 (IDs séparés par virgule)</string>
+      </property>
+     </widget>
+
+     <widget class="QPushButton" name="btnEstimerFin">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>600</y>
+        <width>150</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton { background-color: #8e944e; color: white; border-radius: 8px; font-size: 12pt; } QPushButton:hover { background-color: #6d7339; }</string>
+      </property>
+      <property name="text">
+       <string>Estimer Heure Fin</string>
+      </property>
+     </widget>
+
+     <widget class="QPushButton" name="btnSaveMission">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>600</y>
+        <width>150</width>
+        <height>50</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+    background-color: #8e944e;
+    border: 2px solid black;
+    border-radius: 12px;
+    color: white;
+    font-size: 13pt;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #6d7339;
+}
+QPushButton:pressed {
+    background-color: #5a5f2d;
+}</string>
+      </property>
+      <property name="text">
+       <string>Enregistrer</string>
+      </property>
+     </widget>
+
+     <widget class="QPushButton" name="btnCancelMission">
+      <property name="geometry">
+       <rect>
+        <x>380</x>
+        <y>600</y>
+        <width>150</width>
+        <height>50</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+    background-color: #999;
+    border: 2px solid #666;
+    border-radius: 12px;
+    color: white;
+    font-size: 13pt;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #777;
+}
+QPushButton:pressed {
+    background-color: #555;
+}</string>
+      </property>
+      <property name="text">
+       <string>Annuler</string>
+      </property>
+     </widget>
+    </widget> <!-- closes formMissionContainer or whatever your inner container is -->
+   </widget> <!-- closes pageAddMission -->
+  </widget> <!-- closes centralwidget -->
+  <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>425</y>
-     <width>150</width>
-     <height>30</height>
+     <x>0</x>
+     <y>0</y>
+     <width>1400</width>
+     <height>26</height>
     </rect>
    </property>
-   <property name="styleSheet">
-    <string notr="true">color: #8e944e; font-size: 12pt; font-weight: bold; background: transparent;</string>
-   </property>
-   <property name="text">
-    <string>Description :</string>
-   </property>
   </widget>
-
-  <!-- Description input -->
-  <widget class="QLineEdit" name="lineEditDesc">
-   <property name="geometry">
-    <rect>
-     <x>200</x>
-     <y>420</y>
-     <width>510</width>
-     <height>38</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">background: white; border: 2px solid #8e944e; border-radius: 8px; padding: 5px; font-size: 11pt; color: #333;</string>
-   </property>
-   <property name="placeholderText">
-    <string>Description de la mission...</string>
-   </property>
-  </widget>
-
-  <!-- ID Zone label -->
-  <widget class="QLabel" name="lblIdZone">
-   <property name="geometry">
-    <rect>
-     <x>40</x>
-     <y>480</y>
-     <width>150</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">color: #8e944e; font-size: 12pt; font-weight: bold; background: transparent;</string>
-   </property>
-   <property name="text">
-    <string>ID Zone :</string>
-   </property>
-  </widget>
-
-  <!-- ID Zone spinbox -->
-  <widget class="QSpinBox" name="spinIdZone">
-   <property name="geometry">
-    <rect>
-     <x>200</x>
-     <y>475</y>
-     <width>150</width>
-     <height>38</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">background: white; border: 2px solid #8e944e; border-radius: 8px; padding: 4px; font-size: 12pt; color: #333;</string>
-   </property>
-   <property name="minimum">
-    <number>0</number>
-   </property>
-   <property name="maximum">
-    <number>9999</number>
-   </property>
-  </widget>
-
-  <!-- ID Véhicule label -->
-  <widget class="QLabel" name="lblIdVehicule">
-   <property name="geometry">
-    <rect>
-     <x>380</x>
-     <y>480</y>
-     <width>150</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">color: #8e944e; font-size: 12pt; font-weight: bold; background: transparent;</string>
-   </property>
-   <property name="text">
-    <string>ID Véhicule :</string>
-   </property>
-  </widget>
-
-  <!-- ID Véhicule spinbox -->
-  <widget class="QSpinBox" name="spinIdVehicule">
-   <property name="geometry">
-    <rect>
-     <x>540</x>
-     <y>475</y>
-     <width>150</width>
-     <height>38</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">background: white; border: 2px solid #8e944e; border-radius: 8px; padding: 4px; font-size: 12pt; color: #333;</string>
-   </property>
-   <property name="minimum">
-    <number>0</number>
-   </property>
-   <property name="maximum">
-    <number>9999</number>
-   </property>
-  </widget>
-
-  <!-- Save button -->
-  <widget class="QPushButton" name="btnSaveMission">
-   <property name="geometry">
-    <rect>
-     <x>180</x>
-     <y>630</y>
-     <width>180</width>
-     <height>50</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QPushButton { background-color: #8e944e; border: 2px solid black; border-radius: 12px; color: white; font-size: 13pt; font-weight: bold; } QPushButton:hover { background-color: #6d7339; } QPushButton:pressed { background-color: #5a5f2d; }</string>
-   </property>
-   <property name="text">
-    <string>Enregistrer</string>
-   </property>
-  </widget>
-
-  <!-- Cancel button -->
-  <widget class="QPushButton" name="btnCancelMission">
-   <property name="geometry">
-    <rect>
-     <x>400</x>
-     <y>630</y>
-     <width>180</width>
-     <height>50</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QPushButton { background-color: #999; border: 2px solid #666; border-radius: 12px; color: white; font-size: 13pt; font-weight: bold; } QPushButton:hover { background-color: #777; } QPushButton:pressed { background-color: #555; }</string>
-   </property>
-   <property name="text">
-    <string>Annuler</string>
-   </property>
-  </widget>
-
- </widget> <!-- closes formCard -->
-</widget> <!-- closes pageAddMission -->
-</widget> <!-- closes centralwidget -->
-<widget class="QMenuBar" name="menubar">
- <property name="geometry">
-  <rect>
-   <x>0</x>
-   <y>0</y>
-   <width>1400</width>
-   <height>26</height>
-  </rect>
- </property>
-</widget>
-<widget class="QStatusBar" name="statusbar"/>
-</widget>
-<resources/>
-<connections/>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
 </ui>

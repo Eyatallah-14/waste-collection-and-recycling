@@ -59,35 +59,30 @@ class Mission
 {
 public:
     Mission(int id = 0, const QString& date = "", const QString& heureDebut = "",
-            const QString& heureFin = "", const QString& descMission = "",
-            int idZone = 0, int idVehicule = 0)
+            const QString& heureFin = "", const QString& statutZone = "", const QString& listeEmployes = "")
         : m_id(id), m_date(date), m_heureDebut(heureDebut),
-          m_heureFin(heureFin), m_descMission(descMission),
-          m_idZone(idZone), m_idVehicule(idVehicule) {}
+          m_heureFin(heureFin), m_statutZone(statutZone), m_listeEmployes(listeEmployes) {}
 
     int id() const { return m_id; }
     QString date() const { return m_date; }
     QString heureDebut() const { return m_heureDebut; }
     QString heureFin() const { return m_heureFin; }
-    QString descMission() const { return m_descMission; }
-    int idZone() const { return m_idZone; }
-    int idVehicule() const { return m_idVehicule; }
+    QString statutZone() const { return m_statutZone; }
+    QString listeEmployes() const { return m_listeEmployes; }
 
     void setDate(const QString& date) { m_date = date; }
-    void setHeureDebut(const QString& h) { m_heureDebut = h; }
-    void setHeureFin(const QString& h) { m_heureFin = h; }
-    void setDescMission(const QString& d) { m_descMission = d; }
-    void setIdZone(int id) { m_idZone = id; }
-    void setIdVehicule(int id) { m_idVehicule = id; }
+    void setHeureDebut(const QString& heureDebut) { m_heureDebut = heureDebut; }
+    void setHeureFin(const QString& heureFin) { m_heureFin = heureFin; }
+    void setStatutZone(const QString& statutZone) { m_statutZone = statutZone; }
+    void setListeEmployes(const QString& listeEmployes) { m_listeEmployes = listeEmployes; }
 
 private:
     int m_id;
     QString m_date;
     QString m_heureDebut;
     QString m_heureFin;
-    QString m_descMission;
-    int m_idZone;
-    int m_idVehicule;
+    QString m_statutZone;
+    QString m_listeEmployes;
 };
 
 //==============================================================================
@@ -177,8 +172,6 @@ private slots:
     void onSendEmailClicked();
 
     // Vehicule page buttons
-    void onSearchClicked();
-    void onSortClicked();
     void onStatsClicked();
     void onExportPDFClicked();
     void onChatbotClicked();
@@ -186,9 +179,8 @@ private slots:
     // Form actions
     void onSaveVehiculeForm();
     void onCancelForm();
-    void onApplySearch();
-    void onApplySort();
-    void onBackToVehiculeList();
+    void onApplySearch();       // Recherche dans la table principale
+    void onApplySort();         // Tri dans la table principale (sur clic bouton uniquement)
 
     // Missions page actions
     void onAddMissionClicked();
@@ -200,7 +192,7 @@ private slots:
     void on_btnSearchMission_clicked();
     void on_btnApplySortGroup_clicked();
     void on_btnEstimerFin_clicked();
-    void onMissionStatsClicked();
+    void drawMissionsChart();
    
 
 private:
@@ -211,17 +203,9 @@ private:
 
     // Vehicule related
     void addVehiculeRowWithButtons(int row, const Vehicule& vehicule);
-    void addVehiculeRowToSearchTable(int row, const Vehicule& vehicule);
-    void addVehiculeRowToSortTable(int row, const Vehicule& vehicule);
     void loadVehicules();
     void refreshVehiculeTable();
-    void refreshSearchTable();
-    void refreshSortTable();
     void setupVehiculeTableHeaders();
-    void setupSearchTableHeaders();
-    void setupSortTableHeaders();
-    void searchVehicules(const QString& searchText);
-    void sortVehicules(const QString& criteria);
     void showVehiculeStats();
     void exportVehiculesToPDF();
 
@@ -241,12 +225,9 @@ private:
         PAGE_EMPLOYE,
         PAGE_VEHICULE,
         PAGE_ADD_VEHICULE,
-        PAGE_SEARCH,
-        PAGE_SORT,
         PAGE_STATS,
         PAGE_CHATBOT,
-        PAGE_ADD_MISSION,
-        PAGE_MISSION_STATS
+        PAGE_ADD_MISSION
     };
 
     PageType currentPage;
@@ -270,15 +251,11 @@ private:
     void showEmployePage();
     void showVehiculePage();
     void showAddVehiculePage();
-    void showSearchPage();
-    void showSortPage();
     void showStatsPage();
     void showChatbotPage();
     void showAddMissionPage();
-    void showMissionStatsPage();
-    void setupMissionCharts();
 
-    // Chart related
+    // Chart related - Graphique circulaire (pie chart)
     void drawStatsChart();
 };
 

@@ -5,7 +5,10 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Charts PrintSupport)
+# -------------------------------
+# Find Qt with Widgets + Charts + PrintSupport + Sql
+# -------------------------------
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Charts PrintSupport Sql)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Charts PrintSupport Sql)
 set(PROJECT_SOURCES
         main.cpp
@@ -24,12 +27,14 @@ set(PROJECT_SOURCES
         Loginwindow.h
         Loginwindow.cpp
         loginwindow.ui
+        connection.h
+        connection.cpp
 )
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(emp_vehic_zones_poubelle
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
-        connection.h connection.cpp
+
     )
 else()
     if(ANDROID)
@@ -42,6 +47,9 @@ else()
         )
     endif()
 endif()
+# -------------------------------
+# Link Qt Libraries
+# -------------------------------
 target_link_libraries(emp_vehic_zones_poubelle
     PRIVATE
     Qt${QT_VERSION_MAJOR}::Widgets
@@ -49,6 +57,9 @@ target_link_libraries(emp_vehic_zones_poubelle
     Qt${QT_VERSION_MAJOR}::PrintSupport
     Qt${QT_VERSION_MAJOR}::Sql
 )
+# -------------------------------
+# App Properties
+# -------------------------------
 if(${QT_VERSION} VERSION_LESS 6.1.0)
   set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.emp_vehic_zones_poubelle)
 endif()
