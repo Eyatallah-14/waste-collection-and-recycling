@@ -1,0 +1,22 @@
+# ninja log v6
+17	2878	7965330395905199	Smart_Waste_App_autogen/timestamp	e7c271144e935c33
+17	2878	7965330395905199	Smart_Waste_App_autogen/mocs_compilation.cpp	e7c271144e935c33
+17	2878	7965330395905199	C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Smart_Waste_App_autogen/timestamp	e7c271144e935c33
+17	2878	7965330395905199	C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Smart_Waste_App_autogen/mocs_compilation.cpp	e7c271144e935c33
+2885	3302	7965330402919571	Smart_Waste_App_autogen/EWIEGA46WW/qrc_resources.cpp	25496261bb8bd8c6
+2885	3302	7965330402919571	C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Smart_Waste_App_autogen/EWIEGA46WW/qrc_resources.cpp	25496261bb8bd8c6
+3731	8433	7965330407349693	CMakeFiles/Smart_Waste_App.dir/connection.cpp.obj	a18b0d9b0a563d81
+3568	8460	7965330405706367	CMakeFiles/Smart_Waste_App.dir/poubelle.cpp.obj	86125bfd733168c7
+3793	8460	7965330407956799	CMakeFiles/Smart_Waste_App.dir/smtp.cpp.obj	9cbf77f86641fbb0
+3608	8572	7965330406101772	CMakeFiles/Smart_Waste_App.dir/Loginwindow.cpp.obj	6c0f678b1dbd6723
+3668	8608	7965330406607645	CMakeFiles/Smart_Waste_App.dir/vehicule.cpp.obj	cbe3c0281196b55c
+4000	8674	7965330410024215	CMakeFiles/Smart_Waste_App.dir/Smart_Waste_App_autogen/EWIEGA46WW/qrc_resources.cpp.obj	ec47f556a92d3497
+3927	8675	7965330409290295	CMakeFiles/Smart_Waste_App.dir/geminiapi.cpp.obj	5c2dbdb9f27b51dd
+3339	9002	7965330403310721	CMakeFiles/Smart_Waste_App.dir/main.cpp.obj	b93f054926689995
+3848	9236	7965330408496914	CMakeFiles/Smart_Waste_App.dir/emaildialog.cpp.obj	9905270aa88cb2d
+3302	9321	7965330403053522	CMakeFiles/Smart_Waste_App.dir/Smart_Waste_App_autogen/mocs_compilation.cpp.obj	d766ce0250c58438
+3522	9576	7965330405251251	CMakeFiles/Smart_Waste_App.dir/gestionpoubellepages.cpp.obj	64b2a9806533fb7c
+3470	10563	7965330404731453	CMakeFiles/Smart_Waste_App.dir/zonepages.cpp.obj	70a86a03e9e2d416
+3424	10948	7965330404249977	CMakeFiles/Smart_Waste_App.dir/employepages.cpp.obj	c1a32be8dacee321
+3381	11493	7965330403846079	CMakeFiles/Smart_Waste_App.dir/mainwindow.cpp.obj	bf32da2debc98811
+11493	15221	7965330484967255	Smart_Waste_App.exe	bc3e2ea4e2eca10a

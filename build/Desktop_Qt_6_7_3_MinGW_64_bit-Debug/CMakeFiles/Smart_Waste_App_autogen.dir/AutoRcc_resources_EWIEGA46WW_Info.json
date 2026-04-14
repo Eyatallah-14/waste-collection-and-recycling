@@ -1,0 +1,38 @@
+{
+	"BUILD_DIR" : "C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Smart_Waste_App_autogen",
+	"CMAKE_BINARY_DIR" : "C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug",
+	"CMAKE_CURRENT_BINARY_DIR" : "C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug",
+	"CMAKE_CURRENT_SOURCE_DIR" : "C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration",
+	"CMAKE_SOURCE_DIR" : "C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Smart_Waste_App_autogen/include",
+	"INPUTS" : 
+	[
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/update_clicked.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/delete.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/employe_icon.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/update.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/delete_hover.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/poubelle_icon.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/login_background.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/logo.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/face_scan_icon.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/zone_icon.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/delete_clicked.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/truck_icon.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/mission_logo.png",
+		"C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/images/update_hover.png"
+	],
+	"LOCK_FILE" : "C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/CMakeFiles/Smart_Waste_App_autogen.dir/AutoRcc_resources_EWIEGA46WW_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "--no-zstd", "-name", "resources" ],
+	"OUTPUT_CHECKSUM" : "EWIEGA46WW",
+	"OUTPUT_NAME" : "qrc_resources.cpp",
+	"RCC_EXECUTABLE" : "C:/Qt/6.7.3/mingw_64/bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/CMakeFiles/Smart_Waste_App_autogen.dir/AutoRcc_resources_EWIEGA46WW_Used.txt",
+	"SOURCE" : "C:/Users/dhiab/Downloads/Smart_Waste_App_integration/Smart_Waste_App_integration/resources.qrc",
+	"USE_BETTER_GRAPH" : false,
+	"VERBOSITY" : 0
+}
