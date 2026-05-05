@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>GestionPoubellePage</class>
+ <widget class="QWidget" name="GestionPoubellePage">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>900</width><height>650</height></rect></property>
+  <property name="windowTitle"><string>Gestion des Poubelles</string></property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>0</number></property>
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+
+   <!-- Barre navigation -->
+   <item>
+    <widget class="QWidget" name="topButtonBar" native="true">
+     <property name="minimumSize"><size><width>0</width><height>40</height></size></property>
+     <property name="maximumSize"><size><width>16777215</width><height>40</height></size></property>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <property name="spacing"><number>10</number></property>
+      <property name="leftMargin"><number>15</number></property>
+      <property name="topMargin"><number>6</number></property>
+      <property name="rightMargin"><number>15</number></property>
+      <property name="bottomMargin"><number>6</number></property>
+      <item><widget class="QPushButton" name="btnListPoubelles"><property name="text"><string>Liste des Poubelles</string></property></widget></item>
+      <item><widget class="QPushButton" name="btnAddPoubelle"><property name="text"><string>Ajouter Poubelle</string></property></widget></item>
+      <item><widget class="QPushButton" name="btnStatistics"><property name="text"><string>Statistiques</string></property></widget></item>
+      <item><widget class="QPushButton" name="btnHistorique"><property name="text"><string>Historique</string></property></widget></item>
+      <item><widget class="QPushButton" name="btnNotification"><property name="text"><string>🔔 Alertes</string></property></widget></item>
+      <item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     </layout>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QStackedWidget" name="pagesStack">
+     <property name="currentIndex"><number>0</number></property>
+
+     <!-- PAGE 0 : Liste dans QScrollArea -->
+     <widget class="QWidget" name="pageList">
+      <layout class="QVBoxLayout" name="pageListOuter">
+       <property name="spacing"><number>0</number></property>
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+       <item>
+        <widget class="QScrollArea" name="listScrollArea">
+         <property name="widgetResizable"><bool>true</bool></property>
+         <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+         <widget class="QWidget" name="listScrollContents">
+          <layout class="QVBoxLayout" name="verticalLayout">
+           <property name="spacing"><number>8</number></property>
+           <property name="leftMargin"><number>12</number></property>
+           <property name="topMargin"><number>10</number></property>
+           <property name="rightMargin"><number>12</number></property>
+           <property name="bottomMargin"><number>10</number></property>
+           <item>
+            <widget class="QWidget" name="searchBar" native="true">
+             <property name="minimumSize"><size><width>0</width><height>26</height></size></property>
+             <property name="maximumSize"><size><width>16777215</width><height>26</height></size></property>
+             <layout class="QHBoxLayout" name="horizontalLayout_2">
+              <property name="spacing"><number>8</number></property>
+              <property name="leftMargin"><number>0</number></property>
+              <property name="topMargin"><number>0</number></property>
+              <property name="rightMargin"><number>0</number></property>
+              <property name="bottomMargin"><number>0</number></property>
+              <item><widget class="QLineEdit" name="searchBox"><property name="minimumSize"><size><width>0</width><height>26</height></size></property><property name="placeholderText"><string>Rechercher...</string></property></widget></item>
+              <item><widget class="QPushButton" name="btnSearch"><property name="minimumSize"><size><width>80</width><height>26</height></size></property><property name="maximumSize"><size><width>80</width><height>26</height></size></property><property name="text"><string>Rechercher</string></property></widget></item>
+              <item><widget class="QComboBox" name="sortCombo"><property name="minimumSize"><size><width>90</width><height>26</height></size></property><property name="maximumSize"><size><width>90</width><height>26</height></size></property></widget></item>
+              <item><widget class="QPushButton" name="btnTri"><property name="minimumSize"><size><width>60</width><height>26</height></size></property><property name="maximumSize"><size><width>60</width><height>26</height></size></property><property name="text"><string>Trier</string></property></widget></item>
+              <item><widget class="QPushButton" name="btnExportPdf"><property name="minimumSize"><size><width>60</width><height>26</height></size></property><property name="maximumSize"><size><width>60</width><height>26</height></size></property><property name="text"><string>PDF</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+           <item><widget class="QTableWidget" name="poubelleTable"><property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAsNeeded</enum></property></widget></item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- PAGE 1 : Formulaire dans QScrollArea (déjà parfait) -->
+     <widget class="QWidget" name="pageForm">
+      <layout class="QVBoxLayout" name="formLayout">
+       <property name="spacing"><number>0</number></property>
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+       <item>
+        <widget class="QScrollArea" name="formScrollArea">
+         <property name="widgetResizable"><bool>true</bool></property>
+         <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+         <widget class="QWidget" name="formScrollContents">
+          <layout class="QVBoxLayout" name="formScrollLayout">
+           <property name="spacing"><number>10</number></property>
+           <property name="leftMargin"><number>10</number></property>
+           <property name="topMargin"><number>8</number></property>
+           <property name="rightMargin"><number>10</number></property>
+           <property name="bottomMargin"><number>8</number></property>
+           <item>
+            <widget class="QLabel" name="formTitle">
+             <property name="text"><string>Ajouter une Poubelle</string></property>
+             <property name="alignment"><set>Qt::AlignCenter</set></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QWidget" name="formFieldsContainer" native="true">
+             <layout class="QVBoxLayout" name="verticalLayout_3">
+              <property name="spacing"><number>0</number></property>
+              <property name="leftMargin"><number>10</number></property>
+              <property name="topMargin"><number>8</number></property>
+              <property name="rightMargin"><number>10</number></property>
+              <property name="bottomMargin"><number>8</number></property>
+              <item>
+               <layout class="QGridLayout" name="formGrid">
+                <property name="horizontalSpacing"><number>15</number></property>
+                <property name="verticalSpacing"><number>6</number></property>
+                <item row="0" column="0"><widget class="QLabel" name="label"><property name="text"><string>Type de Déchet :</string></property></widget></item>
+                <item row="0" column="1"><widget class="QComboBox" name="inputTypeDechet"><property name="minimumSize"><size><width>0</width><height>24</height></size></property></widget></item>
+                <item row="1" column="0"><widget class="QLabel" name="label_2"><property name="text"><string>État :</string></property></widget></item>
+                <item row="1" column="1"><widget class="QComboBox" name="inputEtat"><property name="minimumSize"><size><width>0</width><height>24</height></size></property></widget></item>
+                <item row="2" column="0"><widget class="QLabel" name="label_3"><property name="text"><string>Taux de Remplissage :</string></property></widget></item>
+                <item row="2" column="1"><widget class="QSpinBox" name="inputTauxRemplissage"><property name="minimumSize"><size><width>0</width><height>24</height></size></property></widget></item>
+                <item row="3" column="0"><widget class="QLabel" name="label_4"><property name="text"><string>Localisation :</string></property></widget></item>
+                <item row="3" column="1"><widget class="QLineEdit" name="inputLocalisation"><property name="minimumSize"><size><width>0</width><height>24</height></size></property></widget></item>
+                <item row="4" column="0"><widget class="QLabel" name="label_5"><property name="text"><string>Date Installation :</string></property></widget></item>
+                <item row="4" column="1"><widget class="QDateEdit" name="inputDateInstallation"><property name="minimumSize"><size><width>0</width><height>24</height></size></property></widget></item>
+                <item row="5" column="0"><widget class="QLabel" name="label_6"><property name="text"><string>Dernière Collecte :</string></property></widget></item>
+                <item row="5" column="1"><widget class="QDateEdit" name="inputDateCollecte"><property name="minimumSize"><size><width>0</width><height>24</height></size></property></widget></item>
+                <item row="6" column="0" colspan="2"><widget class="QCheckBox" name="checkEndommagee"><property name="text"><string>Poubelle Endommagée</string></property></widget></item>
+                <item row="7" column="0"><widget class="QLabel" name="label_7"><property name="text"><string>Notes :</string></property></widget></item>
+                <item row="7" column="1">
+                 <widget class="QTextEdit" name="inputNotes">
+                  <property name="minimumSize"><size><width>0</width><height>50</height></size></property>
+                  <property name="maximumSize"><size><width>16777215</width><height>50</height></size></property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_3">
+             <property name="spacing"><number>15</number></property>
+             <item><spacer name="horizontalSpacer_2"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+             <item><widget class="QPushButton" name="btnConfirmAdd"><property name="minimumSize"><size><width>130</width><height>28</height></size></property><property name="maximumSize"><size><width>130</width><height>28</height></size></property><property name="text"><string>Ajouter</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnConfirmUpdate"><property name="minimumSize"><size><width>130</width><height>28</height></size></property><property name="maximumSize"><size><width>130</width><height>28</height></size></property><property name="text"><string>Modifier</string></property></widget></item>
+             <item><spacer name="horizontalSpacer_3"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+            </layout>
+           </item>
+           <item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property></spacer></item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- PAGE 2 : Statistiques dans QScrollArea -->
+     <widget class="QWidget" name="pageStats">
+      <layout class="QVBoxLayout" name="pageStatsOuter">
+       <property name="spacing"><number>0</number></property>
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+       <item>
+        <widget class="QScrollArea" name="statsScrollArea">
+         <property name="widgetResizable"><bool>true</bool></property>
+         <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+         <widget class="QWidget" name="statsScrollContents">
+          <layout class="QVBoxLayout" name="verticalLayout_4">
+           <property name="spacing"><number>8</number></property>
+           <property name="leftMargin"><number>12</number></property>
+           <property name="topMargin"><number>10</number></property>
+           <property name="rightMargin"><number>12</number></property>
+           <property name="bottomMargin"><number>10</number></property>
+           <item>
+            <widget class="QLabel" name="statsTitle">
+             <property name="text"><string>Statistiques des Poubelles</string></property>
+             <property name="alignment"><set>Qt::AlignCenter</set></property>
+             <property name="styleSheet"><string notr="true">font-size: 11pt; font-weight: bold; color: #8e944e;</string></property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_4">
+             <property name="spacing"><number>12</number></property>
+             <item><widget class="QWidget" name="statsLeftContainer" native="true"/></item>
+             <item><widget class="QWidget" name="statsRightContainer" native="true"/></item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- PAGE 3 : Historique dans QScrollArea -->
+     <widget class="QWidget" name="pageHistorique">
+      <layout class="QVBoxLayout" name="pageHistoriqueOuter">
+       <property name="spacing"><number>0</number></property>
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+       <item>
+        <widget class="QScrollArea" name="historiqueScrollArea">
+         <property name="widgetResizable"><bool>true</bool></property>
+         <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+         <widget class="QWidget" name="historiqueScrollContents">
+          <layout class="QVBoxLayout" name="verticalLayout_5">
+           <property name="spacing"><number>8</number></property>
+           <property name="leftMargin"><number>12</number></property>
+           <property name="topMargin"><number>10</number></property>
+           <property name="rightMargin"><number>12</number></property>
+           <property name="bottomMargin"><number>10</number></property>
+           <item>
+            <widget class="QLabel" name="historiqueTitle">
+             <property name="text"><string>Historique des Modifications</string></property>
+             <property name="alignment"><set>Qt::AlignCenter</set></property>
+             <property name="styleSheet"><string notr="true">font-size: 11pt; font-weight: bold; color: #8e944e;</string></property>
+            </widget>
+           </item>
+           <item><widget class="QTableWidget" name="historiqueTable"><property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAsNeeded</enum></property></widget></item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+
+     <!-- PAGE ALERTE ARDUINO (affichee automatiquement par le capteur) -->
+     <widget class="QWidget" name="pageArduinoAlerte">
+      <layout class="QVBoxLayout" name="alerteMainLayout">
+       <property name="spacing"><number>0</number></property>
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+
+       <!-- Banniere rouge en haut -->
+       <item>
+        <widget class="QWidget" name="alerteBannerWidget" native="true">
+         <property name="minimumSize"><size><width>0</width><height>90</height></size></property>
+         <property name="maximumSize"><size><width>16777215</width><height>90</height></size></property>
+         <property name="styleSheet"><string>QWidget#alerteBannerWidget { background-color: #c0392b; }</string></property>
+         <layout class="QHBoxLayout" name="bannerLayout">
+          <property name="leftMargin"><number>30</number></property>
+          <property name="rightMargin"><number>30</number></property>
+          <item>
+           <widget class="QLabel" name="lblAlerteIcone">
+            <property name="text"><string>🚨</string></property>
+            <property name="styleSheet"><string>font-size: 42px;</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblAlerteTitre">
+            <property name="text"><string>ALERTE — POUBELLE PLEINE DÉTECTÉE !</string></property>
+            <property name="styleSheet"><string>color: white; font-size: 22px; font-weight: bold; font-family: Arial;</string></property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="bannerSpacer">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnFermerAlerte">
+            <property name="text"><string>✕  Fermer</string></property>
+            <property name="minimumSize"><size><width>100</width><height>36</height></size></property>
+            <property name="styleSheet"><string>
+              QPushButton { background-color: white; color: #c0392b;
+                            font-size: 13px; font-weight: bold;
+                            border-radius: 6px; padding: 4px 14px; }
+              QPushButton:hover { background-color: #f0f0f0; }
+            </string></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Contenu central -->
+       <item>
+        <widget class="QWidget" name="alerteContentWidget" native="true">
+         <property name="styleSheet"><string>QWidget#alerteContentWidget { background-color: #1a0000; }</string></property>
+         <layout class="QVBoxLayout" name="alerteContentLayout">
+          <property name="spacing"><number>20</number></property>
+          <property name="leftMargin"><number>60</number></property>
+          <property name="topMargin"><number>40</number></property>
+          <property name="rightMargin"><number>60</number></property>
+          <property name="bottomMargin"><number>40</number></property>
+
+          <!-- Infos capteur -->
+          <item>
+           <widget class="QFrame" name="alerteInfoFrame">
+            <property name="styleSheet"><string>
+              QFrame { background-color: #2d0000; border: 2px solid #c0392b;
+                       border-radius: 12px; padding: 20px; }
+            </string></property>
+            <layout class="QHBoxLayout" name="alerteInfoLayout">
+             <property name="spacing"><number>40</number></property>
+             <property name="leftMargin"><number>30</number></property>
+             <property name="topMargin"><number>20</number></property>
+             <property name="rightMargin"><number>30</number></property>
+             <property name="bottomMargin"><number>20</number></property>
+             <item>
+              <layout class="QVBoxLayout">
+               <item><widget class="QLabel" name="lblAlerteDistLabel">
+                <property name="text"><string>📡 DISTANCE MESURÉE</string></property>
+                <property name="styleSheet"><string>color: #888; font-size: 11px; font-family: Consolas; font-weight: bold;</string></property>
+               </widget></item>
+               <item><widget class="QLabel" name="lblAlerteDistance">
+                <property name="text"><string>-- cm</string></property>
+                <property name="styleSheet"><string>color: #ff4444; font-size: 36px; font-weight: bold; font-family: Consolas;</string></property>
+               </widget></item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QVBoxLayout">
+               <item><widget class="QLabel" name="lblAlerteTauxLabel">
+                <property name="text"><string>📊 TAUX DE REMPLISSAGE</string></property>
+                <property name="styleSheet"><string>color: #888; font-size: 11px; font-family: Consolas; font-weight: bold;</string></property>
+               </widget></item>
+               <item><widget class="QLabel" name="lblAlerteTaux">
+                <property name="text"><string>--%</string></property>
+                <property name="styleSheet"><string>color: #ff4444; font-size: 36px; font-weight: bold; font-family: Consolas;</string></property>
+               </widget></item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QVBoxLayout">
+               <item><widget class="QLabel" name="lblAlerteStatutLabel">
+                <property name="text"><string>⚡ STATUT CAPTEUR</string></property>
+                <property name="styleSheet"><string>color: #888; font-size: 11px; font-family: Consolas; font-weight: bold;</string></property>
+               </widget></item>
+               <item><widget class="QLabel" name="lblAlerteStatut">
+                <property name="text"><string>PLEINE !!!</string></property>
+                <property name="styleSheet"><string>color: #ff4444; font-size: 36px; font-weight: bold; font-family: Consolas;</string></property>
+               </widget></item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QVBoxLayout">
+               <item><widget class="QLabel" name="lblAlerteHeureLabel">
+                <property name="text"><string>🕐 HEURE DÉTECTION</string></property>
+                <property name="styleSheet"><string>color: #888; font-size: 11px; font-family: Consolas; font-weight: bold;</string></property>
+               </widget></item>
+               <item><widget class="QLabel" name="lblAlerteHeure">
+                <property name="text"><string>--:--:--</string></property>
+                <property name="styleSheet"><string>color: #ff4444; font-size: 36px; font-weight: bold; font-family: Consolas;</string></property>
+               </widget></item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+
+          <!-- Message et bouton action -->
+          <item>
+           <widget class="QLabel" name="lblAlerteMessage">
+            <property name="text"><string>Le capteur HC-SR04 a détecté que la poubelle est pleine.
+La base de données Oracle a été mise à jour automatiquement.</string></property>
+            <property name="styleSheet"><string>color: #ffaaaa; font-size: 14px; font-family: Arial;</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+           </widget>
+          </item>
+
+          <item>
+           <layout class="QHBoxLayout">
+            <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+            <item>
+             <widget class="QPushButton" name="btnAlerteConfirmer">
+              <property name="text"><string>✓  Confirmer la collecte planifiée</string></property>
+              <property name="minimumSize"><size><width>260</width><height>44</height></size></property>
+              <property name="styleSheet"><string>
+                QPushButton { background-color: #27ae60; color: white;
+                              font-size: 14px; font-weight: bold;
+                              border-radius: 8px; padding: 8px 20px; }
+                QPushButton:hover { background-color: #2ecc71; }
+              </string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnAlerteIgnorer">
+              <property name="text"><string>✕  Ignorer</string></property>
+              <property name="minimumSize"><size><width>120</width><height>44</height></size></property>
+              <property name="styleSheet"><string>
+                QPushButton { background-color: #555; color: white;
+                              font-size: 14px; border-radius: 8px; padding: 8px 20px; }
+                QPushButton:hover { background-color: #777; }
+              </string></property>
+             </widget>
+            </item>
+            <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+           </layout>
+          </item>
+
+         </layout>
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+    </widget>
+   </item>
+
+   <!-- Barre statut Arduino en bas -->
+   <item>
+    <widget class="QWidget" name="arduinoStatusBar" native="true">
+     <property name="minimumSize"><size><width>0</width><height>38</height></size></property>
+     <property name="maximumSize"><size><width>16777215</width><height>38</height></size></property>
+     <property name="styleSheet"><string>
+       QWidget#arduinoStatusBar { background-color: #1a1a2e; border-top: 2px solid #16213e; }
+     </string></property>
+     <layout class="QHBoxLayout" name="arduinoBarLayout">
+      <property name="leftMargin"><number>12</number></property>
+      <property name="topMargin"><number>4</number></property>
+      <property name="rightMargin"><number>12</number></property>
+      <property name="bottomMargin"><number>4</number></property>
+      <property name="spacing"><number>16</number></property>
+      <item>
+       <widget class="QLabel" name="lblArduinoIcon">
+        <property name="text"><string>⬤</string></property>
+        <property name="styleSheet"><string>color: #555; font-size: 14px;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblArduinoPort">
+        <property name="text"><string>Arduino: --</string></property>
+        <property name="styleSheet"><string>color: #888; font-family: Consolas,monospace; font-size: 11px;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="sep1">
+        <property name="frameShape"><enum>QFrame::VLine</enum></property>
+        <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+        <property name="styleSheet"><string>color: #333;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblArduinoDistance">
+        <property name="text"><string>📡 Distance: -- cm</string></property>
+        <property name="styleSheet"><string>color: #00d4ff; font-family: Consolas,monospace; font-size: 12px; font-weight: bold;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblArduinoTaux">
+        <property name="text"><string>📊 Taux: --%</string></property>
+        <property name="styleSheet"><string>color: #00d4ff; font-family: Consolas,monospace; font-size: 12px; font-weight: bold;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblArduinoStatut">
+        <property name="text"><string>◈ STATUT: --</string></property>
+        <property name="styleSheet"><string>color: #888; font-family: Consolas,monospace; font-size: 12px; font-weight: bold;</string></property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="arduinoSpacer">
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblArduinoHeure">
+        <property name="text"><string>--:--:--</string></property>
+        <property name="styleSheet"><string>color: #555; font-family: Consolas,monospace; font-size: 11px;</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
