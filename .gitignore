@@ -1,0 +1,24 @@
+# Qt build folders
+build/
+*.pro.user
+*.pro.user.*
+*.autosave
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+
+# Executables
+*.exe
+*.dll
+
+# Object files
+*.o
+*.obj
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
