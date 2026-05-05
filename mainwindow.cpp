@@ -308,7 +308,11 @@ MainWindow::MainWindow(QWidget *parent)
 
     // ── Initialisation Chatbot Gemini/Groq ──────────────────────────────────
     geminiApi = new GeminiApi(this);
-    geminiApi->setApiKey("REDACTED");
+    QString geminiKey = qEnvironmentVariable("GEMINI_API_KEY");
+    if (geminiKey.isEmpty()) {
+        geminiKey = qEnvironmentVariable("GROQ_API_KEY");
+    }
+    geminiApi->setApiKey(geminiKey);
     connect(geminiApi, &GeminiApi::responseReceived, this, &MainWindow::onChatResponseReceived);
     connect(geminiApi, &GeminiApi::errorOccurred,    this, &MainWindow::onChatErrorOccurred);
 
@@ -2137,7 +2141,15 @@ void MainWindow::on_btnEstimerFin_clicked()
     // ── Call Groq API ─────────────────────────────────────────────────────
     if (!m_nam) m_nam = new QNetworkAccessManager(this);
 
-    QString apiKey = "REDACTED";
+    QString apiKey = qEnvironmentVariable("GROQ_API_KEY");
+    if (apiKey.isEmpty()) {
+        dotTimer->stop();
+        stepTimer->stop();
+        aiDlg->close();
+        QMessageBox::warning(this, "Cle API manquante",
+                             "Definissez la variable d'environnement GROQ_API_KEY.");
+        return;
+    }
 
     QString prompt = QString(
                          "Tu es un expert en planification de missions de collecte de déchets. "
